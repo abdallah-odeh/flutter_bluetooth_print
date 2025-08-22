@@ -17,9 +17,9 @@ dependencies:
   # Utilities for generate ByteBuffer
   esc_pos_utils_plus: ^2.0.4
   # Handler bluetooth for iOS
-  flutter_blue_plus: 1.1.2
+  flutter_blue_plus: ^1.35.5
   # Image utilities
-  image: ^4.2.0
+  image: ^4.5.4
   # Generate qr image painter
   qr_flutter: ^4.1.0
 
