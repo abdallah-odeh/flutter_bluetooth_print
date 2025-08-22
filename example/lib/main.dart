@@ -143,6 +143,7 @@ class _MyAppState extends State<MyApp> {
                               );
                             }),
                           ),
+                          if (image != null) image!,
                         ],
                       ),
                     )
@@ -436,20 +437,22 @@ class _MyAppState extends State<MyApp> {
 
     final content = receiptText.content;
     final data = await BluePrintPos.contentToImage(content: content);
-    setState(() => image = Image.memory(data));
+    setState(() => image = Image.memory(data, width: double.maxFinite,));
+
+    return;
 
     print('ASSET BASE64 -> $base64a');
     // print('FILE BASE64 -> $base64b');
 
     // return;
 
-    for (var i = 0; i < 100; i++)
-      await _bluePrintPos.printBarcode(
-        Barcode.code128('2100004'.split('').map((e) => int.parse(e)).toList()),
-        feedCount: 0,
-      );
-
-    return;
+    // for (var i = 0; i < 100; i++)
+    //   await _bluePrintPos.printBarcode(
+    //     Barcode.code128('2100004'.split('').map((e) => int.parse(e)).toList()),
+    //     feedCount: 0,
+    //   );
+    //
+    // return;
     //
     // // /// Example for print QR
     // // await _bluePrintPos.printQR('www.google.com', size: 250);
@@ -459,6 +462,6 @@ class _MyAppState extends State<MyApp> {
     // // receiptSecondText.addText('Powered by ayeee',
     // //     size: ReceiptTextSizeType.small);
     // // receiptSecondText.addSpacer();
-    // // await _bluePrintPos.printReceiptText(receiptSecondText, feedCount: 1);
+    await _bluePrintPos.printReceiptText(receiptText, feedCount: 1);
   }
 }
